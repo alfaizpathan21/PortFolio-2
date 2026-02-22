@@ -1,0 +1,778 @@
+:root {
+    /* Brighter Superman Theme */
+    --primary-color: #ff3b3f;
+    /* Brighter Superman Red */
+    --secondary-color: #3b82f6;
+    /* Bright Blue */
+    --accent-color: #ffeb3b;
+    /* Bright Yellow */
+    --background: #f8fbff;
+    /* Very light bluish white */
+    --text-primary: #111827;
+    /* Dark Gray */
+    --text-secondary: #374151;
+    /* Medium Gray */
+    --card-bg: #e5edf9;
+    /* Light blue card */
+    --shadow: rgba(0, 0, 0, 0.05);
+    /* Soft shadow */
+     --box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+}
+
+.dark-theme{
+  /* Dark Knight Theme */
+    --primary-color: #0d0a03;  /* Near-black with subtle brown undertone */
+    --secondary-color: #111111;  /* Pure dark for Batman's armor */
+    --accent-color: #5a4b1a;  /* Aged gold/bat-symbol accent */
+    --background: #7c83cb;  /* True black for Gotham's night */
+    --text-primary: #e5e5e5;  /* Off-white for readability */
+    --text-secondary: #777777;  /* Concrete gray for secondary text */
+    --card-bg: #0a0a0a;  /* Slightly lighter than background for depth */
+    --shadow: rgba(0, 0, 0, 0.8);  /* Inky shadows */
+    
+    /* Additional Batman-themed accents */
+    --bat-yellow: #9d7a1e;  /* Classic bat-signal yellow */
+    --gargoyle-stone: #333333;  /* Gotham architecture color */
+    --danger-red: #8b0000;  /* Joker/villain accent */
+    --box-shadow: 0 0 20px rgba(139, 0, 0, 0.8);
+
+
+}
+
+html {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+* {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+
+}
+
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+    perspective: 1000px;
+}
+
+/* Streak base - glowing energy trail */
+.streak {
+    position: absolute;
+    width: 120px;
+    height: 8px;
+    background: linear-gradient(to right, #ffcc00, #ff0000, #0047ab);
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(3px) brightness(1.2);
+    animation: streakFly 10s infinite linear;
+    box-shadow: var(--box-shadow);
+    transform: rotateX(45deg) skewX(-20deg) scale(1.2);
+}
+
+/* Add stronger blur and size to make it feel in-depth */
+.streak:nth-child(odd) {
+    filter: blur(4px) brightness(1.4);
+    transform: rotateX(60deg) skewX(-30deg) scale(1.5);
+    opacity: 0.5;
+}
+
+/* Each streak has a different position and delay */
+.streak1 {
+    top: 10%;
+    left: -200px;
+    animation-delay: 0s;
+}
+
+.streak2 {
+    top: 25%;
+    left: -300px;
+    animation-delay: 2s;
+}
+
+.streak3 {
+    top: 45%;
+    left: -250px;
+    animation-delay: 4s;
+}
+
+.streak4 {
+    top: 60%;
+    left: -220px;
+    animation-delay: 1s;
+}
+
+.streak5 {
+    top: 75%;
+    left: -270px;
+    animation-delay: 3s;
+}
+
+.streak6 {
+    top: 85%;
+    left: -230px;
+    animation-delay: 5s;
+}
+
+/* Flying animation to simulate 3D parallax motion */
+@keyframes streakFly {
+    0% {
+        left: -250px;
+        transform: translateZ(-300px) scale(1) rotateX(45deg) skewX(-20deg);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.8;
+    }
+
+    50% {
+        left: 50%;
+        transform: translateZ(0) scale(1.2) rotateX(45deg) skewX(-20deg);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        left: 110%;
+        transform: translateZ(300px) scale(1) rotateX(45deg) skewX(-20deg);
+        opacity: 0;
+    }
+}
+
+.body {
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+section {
+    display: block;
+    unicode-bidi: isolate;
+}
+
+
+.left-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+    padding-left: 20px;
+}
+
+.animated-element.show {
+    opacity: 71;
+    transform: translateY(0);
+}
+
+.navv {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.middle {
+    display: flex;
+    gap: 2rem;
+}
+
+.middle a {
+    padding: 0 12px;
+    font-size: 1.5rem;
+
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.middle a:hover {
+    color: var(--primary-color);
+}
+
+.mode-toggle {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.bx {
+    font-family: boxicons !important;
+    font-weight: 400;
+    font-style: normal;
+    font-variant: normal;
+    line-height: 1;
+    text-rendering: auto;
+    display: inline-block;
+    text-transform: none;
+    speak-as: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.bx-moon:before {
+    content: "\eb94";
+}
+
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"]navbar {
+    background-color: #3b82f6;
+
+}
+
+.zero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.zero-text {
+    flex: 1;
+    padding-right: 2rem;
+}
+
+.zero-text h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    transition: all 0.3s ease-in-out;
+
+}
+
+.cta-buttonss {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    transition: all 0.3s ease-in-out;
+
+
+}
+
+.primary-btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+.cta-btn {
+    padding: 0.8rem 1.8rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.cta-buttons button:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(220, 36, 36, 0.1);
+
+}
+.cta-buttonss button:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 8px 15px rgba(220, 36, 36, 0.1);
+
+}
+
+/* Profile Image Animation for Superman Logo */
+.zero-image {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.zero-image img {
+    width: 95%;
+    height: 95%;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+    border: 4px solid var(--primary-color);
+}
+
+/* Superman Blob Animation */
+.blob {
+    position: absolute;
+    width: 110%;
+    height: 110%;
+    background: linear-gradient(135deg, #ff0000, #0047ab, #ffcc00);
+    background-size: 300% 300%;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: blobAnimation 8s ease-in-out infinite, supermanPulse 6s ease-in-out infinite;
+    opacity: 0.75;
+    top: -5%;
+    left: -5%;
+    z-index: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.superman-logo {
+    width: 60%;
+    height: auto;
+    opacity: 0.2;
+    filter: drop-shadow(0 0 5px yellow);
+}
+
+@keyframes blobAnimation {
+    0% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        transform: rotate(180deg) scale(1.1);
+    }
+
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes supermanPulse {
+
+    0%,
+    100% {
+        filter: brightness(1) saturate(1);
+    }
+
+    50% {
+        filter: brightness(1.2) saturate(1.5);
+    }
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin: 4rem 0 2rem;
+}
+
+.about-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: 1rem;
+    box-shadow: 2px 4px 6px var(--shadow);
+     
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+
+    .about-content,
+    .education-timeline,
+    .experience-card,
+    .skills-grid,
+    .projects-container,
+    .contact-container,
+    .social-links {
+        width: 90%;
+        margin: 0 auto;
+        padding: 1.5rem;
+    }
+}
+
+.about-text {
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+/* skill and technologies section styles */
+
+
+.mt-3 {
+    margin-top: 1.5rem !important;
+}
+
+.container,
+.container-fluid,
+.container-lg,
+.container-md,
+.container-sm,
+.container-xl,
+.container-xxl {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * .5);
+    padding-left: calc(var(--bs-gutter-x) * .5);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 1rem;
+    /* box-shadow: 0 4px 6px var(--shadow); */
+    transition: transform 0.3s ease;
+    opacity: 1;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+    color: var(--text-primary);
+
+}
+
+.fadeInUp animation {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.img-fluid {
+    max-width: 49%;
+    height: auto;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.skills .innerSkills {
+    width: 95%;
+    height: auto;
+    background-color: #0d0119;
+    box-shadow: 0px 0px 15px #b469ff;
+    border-radius: 20px;
+}
+
+.skills .innerSkills img {
+    width: 90px;
+}
+
+.bi {
+    width: 16px;
+    gap: 10px;
+    background-image: none;
+
+}
+
+/*********** project section **************/
+/* Projects Section */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px var(--shadow);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 450px;
+    color: var(--text-primary);
+}
+
+.project-card h3 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-card p {
+   color: var(--text-primary);
+    margin-bottom: 2rem;
+    flex-grow: 1;
+    line-height: 1.6;
+}
+
+.project-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+.project-links a {
+    padding: 0.5rem 1rem;
+    background: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.project-links a:hover {
+    background: rgba(106, 4, 4, 0.905);
+}
+
+.project-image img {
+    vertical-align: middle;
+    width: 100%;
+    border-radius: 20px;
+}
+
+
+
+.more-project {
+    display: flex;
+    justify-content: center;
+    transition: all 0.3s ease-in-out;
+
+}
+.more-project button:hover{
+    transform: translatey(-5px);
+    box-shadow: 0 8px 10px rgba(0,0,0,0.2);
+}
+
+
+.animated-element {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+/* Add a class that triggers the animation */
+.animated-element.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .project-card img {
+        height: 180px;
+        /* Slightly smaller on mobile */
+    }
+
+    .project-card {
+        min-height: 420px;
+        /* Adjusted for mobile */
+    }
+}
+
+.download-btn {
+    background: var(--primary-color) !important;
+}
+
+.download-btn:hover {
+    background: var(--primary-color) !important;
+    transform: translateY(-3px);
+}
+
+.download-btn i {
+    font-size: 1.2rem;
+}
+
+/* Hero Text Responsive */
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text p {
+        font-size: 0.9rem;
+    }
+
+    .cta-btn {
+        padding: 0.7rem 1.4rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Cards Responsive */
+/* @media (max-width: 480px) {
+    .skill-card,
+    .project-card,
+    .experience-card {
+        padding: 1rem;
+        margin: 0.5rem 0;
+    }
+
+    .projects-container {
+        width: 95%;
+        padding: 0.5rem;
+    }
+
+    .project-card {
+        min-height: auto;
+        padding: 1rem;
+    }
+
+    .project-card img {
+        height: 160px;
+    }
+
+    .project-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .project-card p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+} */
+
+/* Contact Section Responsive */
+@media (max-width: 480px) {
+    .contact-container {
+        width: 90%;
+        padding: 1rem;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 1rem;
+        margin: 1rem;
+
+    }
+
+    .contact-info h3 {
+        font-size: 1.2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        padding: 0.8rem;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .submit-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .contact-item {
+        font-size: 0.9rem;
+    }
+}
+
+/* Social Links Responsive */
+@media (max-width: 480px) {
+    .social-links {
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .social-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* General spacing adjustments for mobile */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 1.8rem;
+        margin: 2rem 0 1rem;
+    }
+
+    section {
+        padding: 1rem 0;
+    }
+}
+
+/* Update CTA buttons responsive styles */
+@media (max-width: 480px) {
+    .hero {
+        text-align: center;
+        padding-top: 4rem;
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2rem;
+        width: 100%;
+    }
+
+    .cta-btn {
+        width: 200px;
+        /* Fixed width for mobile */
+        text-align: center;
+        padding: 0.8rem 0;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+
+    .about-content,
+    .education-timeline,
+    .experience-card,
+    .skills-grid,
+    .projects-container,
+    .contact-container,
+    .social-links {
+        width: 90%;
+        margin: 0 auto;
+        padding: 1.5rem;
+    }
+}
